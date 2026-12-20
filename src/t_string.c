@@ -1423,6 +1423,18 @@ void strlenCommand(client *c) {
     addReplyLongLong(c,stringObjectLen(kv));
 }
 
+/* CRC64 key - Returns the CRC64 hash of the string value stored at key. */
+void crc64Command(client *c) {
+    kvobj *kv;
+    if ((kv = lookupKeyReadOrReply(c, c->argv[1], shared.czero)) == NULL ||
+        checkType(c, kv, OBJ_STRING)) return;
+    robj *decoded = getDecodedObject(kv);
+    sds s = decoded->ptr;
+    uint64_t hash = crc64(0, (const unsigned char *)s, sdslen(s));
+    decrRefCount(decoded);
+    addReplyLongLong(c, (long long)hash);
+}
+
 /* LCS key1 key2 [LEN] [IDX] [MINMATCHLEN <len>] [WITHMATCHLEN] */
 void lcsCommand(client *c) {
     uint32_t i, j;

@@ -431,6 +431,20 @@ start_server {tags {"string"}} {
         assert_equal 20 [r strlen mystring]
     }
 
+    test "CRC64 against non-existing key" {
+        assert_equal 0 [r crc64 notakey]
+    }
+
+    test "CRC64 against plain string" {
+        r set mystring "foozzz0123456789 baz"
+        assert_equal 8660743460233175600 [r crc64 mystring]
+    }
+
+    test "CRC64 against integer-encoded value" {
+        r set myinteger -555
+        assert_equal -428905620806462289 [r crc64 myinteger]
+    }
+
     test "SETBIT against non-existing key" {
         r del mykey
         assert_equal 0 [r setbit mykey 1 1]
