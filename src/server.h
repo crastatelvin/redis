@@ -4973,6 +4973,7 @@ void blmoveCommand(client *c);
 void blmovemCommand(client *c);
 void appendCommand(client *c);
 void strlenCommand(client *c);
+void crc64Command(client *c);
 void zrankCommand(client *c);
 void zrevrankCommand(client *c);
 void hsetCommand(client *c);
